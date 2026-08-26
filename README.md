@@ -8,8 +8,9 @@ The book covers a lot of ground — networking, coordination, replication, resil
 
 ## Structure
 
-\`\`\`
+```text
 distributedsystems-labs/
+
   01-rpc/                 # TCP echo server, custom RPC framing, then gRPC comparison
   02-reliable-links/      # Simulated packet loss, retries with backoff + jitter, idempotency
   03-logical-clocks/      # Lamport timestamps, vector clocks, causality violations
@@ -19,11 +20,12 @@ distributedsystems-labs/
   07-circuit-breaker/     # Open/half-open/closed states, timeouts, bulkheads, retry budgets
   08-load-balancer/       # Round robin, least-connections, power-of-two-choices, health checks
   09-observability/       # Prometheus metrics, SLIs/SLOs, OpenTelemetry tracing
-\`\`\`
+```
 
 Each folder contains:
-- \`main.go\` — runnable with multiple instances, e.g. \`go run . --port=8001\`
-- \`README.md\` — which book chapter/concept it maps to, and what failure mode it's designed to expose
+
+- `main.go` — runnable with multiple instances, e.g. `go run . --port=8001`
+- `README.md` — which book chapter/concept it maps to, and what failure mode it's designed to expose
 - Tests where the concept lends itself to one (e.g. vector clock ordering, consistent hashing distribution)
 
 ## Progress
