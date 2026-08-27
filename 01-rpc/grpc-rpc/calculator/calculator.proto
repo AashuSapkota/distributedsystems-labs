@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package calculator;
+
+option go_package = "github.com/AashuSapkota/distributedsystems-labs/01-rpc/grpc-rpc/calculator";
+
+// The service definition — this is the "contract" both client and server agree on.
+service Calculator {
+  rpc Add (CalculateRequest) returns (CalculateResponse);
+  rpc Multiply (CalculateRequest) returns (CalculateResponse);
+}
+
+// Message definitions — these become Go structs after code generation.
+message CalculateRequest {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message CalculateResponse {
+  int32 result = 1;
+}
